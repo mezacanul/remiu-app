@@ -1,5 +1,7 @@
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { useState } from 'react';
+import Button from '../common/Button';
+import { CircleEllipsis, Ellipsis, RefreshCw, Save } from 'lucide-react-native';
 
 export default function TituloHeader() {
   return (
@@ -13,27 +15,51 @@ export default function TituloHeader() {
 function TituloInput() {
   const [titulo, setTitulo] = useState('');
   return (
-    <View>
-      <TextInput
-        style={styles.tituloInput}
-        placeholder="(sin título)"
-        value={titulo}
-        onChangeText={setTitulo}
-      />
+    <View style={styles.container}>
+      <View style={styles.inputContainer}>
+        <TextInput
+          style={styles.tituloInput}
+          placeholder="(sin título)"
+          value={titulo}
+          onChangeText={setTitulo}
+        />
+        <View style={styles.buttonsContainer}>
+          <Button icon={<Ellipsis size={20} color="white" />} />
+          {/* <Button icon={<RefreshCw size={18} color="white" />} /> */}
+          {/* <Button icon={<Save size={18} color="white" />} /> */}
+        </View>
+      </View>
+      <Text style={styles.guardadoText}>{'Guardado el -- / -- / ----'}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    width: '100%',
+    gap: 10,
+  },
+  inputContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    gap: 20,
+  },
   tituloInput: {
+    flex: 1,
     borderBottomWidth: 1,
     borderColor: 'royalblue',
-    paddingVertical: 10,
-    // borderRadius: 5,
-    // width: '100%',
-    height: 40,
-    // textAlign: 'center',
-    fontSize: 16,
-    // fontWeight: 'bold',
+    paddingVertical: 7,
+    // height: 40,
+    fontSize: 18,
+  },
+  guardadoText: {
+    fontSize: 12,
+    color: 'gray',
+  },
+  buttonsContainer: {
+    flexDirection: 'row',
+    gap: 5,
   },
 });
