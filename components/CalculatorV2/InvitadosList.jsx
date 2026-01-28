@@ -1,6 +1,13 @@
-import { View, Text, StyleSheet, FlatList } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  TouchableOpacity,
+} from 'react-native';
 import { useState } from 'react';
 import { ChevronRight, User } from 'lucide-react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const styles = StyleSheet.create({
   container: {
@@ -77,17 +84,24 @@ export default function InvitadosList() {
 }
 
 function InvitadosItem({ invitado }) {
-  return (
-    <View style={styles.invitadosItem}>
-      <View style={styles.invitadosItemNameContainer}>
-        <ChevronRight size={20} color="gray" />
-        <Text style={styles.invitadoName}>{invitado.name}</Text>
-        {!invitado.isLocal && <Text>{'(se unió)'}</Text>}
-      </View>
+  const navigation = useNavigation();
+  function handleNavigateToInvitado() {
+    navigation.navigate('InvitadoForm', { invitado });
+  }
 
-      {/* <ChevronRight size={20} color="gray" /> */}
-      <Total />
-    </View>
+  return (
+    <TouchableOpacity onPress={handleNavigateToInvitado}>
+      <View style={styles.invitadosItem}>
+        <View style={styles.invitadosItemNameContainer}>
+          <ChevronRight size={20} color="gray" />
+          <Text style={styles.invitadoName}>{invitado.name}</Text>
+          {!invitado.isLocal && <Text>{'(se unió)'}</Text>}
+        </View>
+
+        {/* <ChevronRight size={20} color="gray" /> */}
+        <Total />
+      </View>
+    </TouchableOpacity>
   );
 }
 

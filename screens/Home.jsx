@@ -10,18 +10,21 @@ import {
 } from 'react-native';
 import AdsBanner from '../components/AdsBanner';
 import Button from '../components/common/Button';
+import Layout from '../components/common/Layout';
 
 export default function MenuPrincipal() {
   const [cuentas, setCuentas] = loadHook('useCuentasList');
 
   return (
-    <View style={styles.container}>
-      <View style={homeStyles.container}>
-        <HomeHeader />
-        <MisCuentasList cuentas={cuentas} />
+    <Layout>
+      <View style={styles.container}>
+        <View style={homeStyles.container}>
+          <HomeHeader />
+          <MisCuentasList cuentas={cuentas} />
+        </View>
+        {/* <AdsBanner /> */}
       </View>
-      <AdsBanner />
-    </View>
+    </Layout>
   );
 }
 

@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import Layout from '../components/common/Layout';
 import InvitadosList from '../components/CalculatorV2/InvitadosList';
 import TotalInfo from '../components/CalculatorV2/TotalInfo';
 import Actions from '../components/CalculatorV2/Actions';
@@ -15,11 +16,13 @@ const styles = StyleSheet.create({
 
 export default function CalculatorV2() {
   return (
-    <View style={styles.container}>
-      <TituloHeader />
-      <Actions />
-      <InvitadosList />
-      <TotalInfo />
-    </View>
+    <Layout>
+      <View style={styles.container}>
+        <TituloHeader />
+        <Actions />
+        <InvitadosList />
+        <TotalInfo />
+      </View>
+    </Layout>
   );
 }

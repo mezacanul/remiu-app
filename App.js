@@ -17,8 +17,13 @@ import { INITIAL_STATES } from './utils/constants/initialStates';
 import { DB_NAME, initDatabase } from './cache/db';
 import { useState } from 'react';
 import CalculatorV2 from './screens/CalculatorV2';
+import InvitadoForm from './screens/InvitadoForm';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import Header from './components/common/Header';
+import DrawerMenu from './components/common/DrawerMenu';
 
 const Stack = createNativeStackNavigator();
+const Drawer = createDrawerNavigator();
 
 Nexus({
   useCuentasList: Singleton(INITIAL_STATES.cuentasList),
@@ -26,6 +31,7 @@ Nexus({
   //   useConsumos: Singleton(INITIAL_STATES.consumos),
   //   useProductos: Singleton(INITIAL_STATES.productos),
   useUser: Singleton(INITIAL_STATES.user),
+  useIsDrawerOpen: Singleton(false),
 });
 
 export default function App() {
@@ -48,13 +54,48 @@ export default function App() {
           setDbReady(true);
         }}
       >
-        {dbReady ? <Main /> : <ActivityIndicator />}
+        {/* {dbReady ? <MainStack /> : <ActivityIndicator />} */}
+        {dbReady ? <MainDrawer /> : <ActivityIndicator />}
       </SQLiteProvider>
     </SafeAreaProvider>
   );
 }
 
-function Main() {
+function MainDrawer() {
+  const [user, setUser] = loadHook('useUser');
+
+  return (
+    // <Layout>
+    <NavigationContainer>
+      <Drawer.Navigator
+        drawerContent={props => <DrawerMenu {...props} />}
+        initialRouteName={user.phone ? 'Home' : 'Login'}
+        screenOptions={{
+          // headerShown: false,
+          drawerPosition: 'right',
+          drawerStyle: {
+            width: '65%',
+          },
+          drawerType: 'front',
+          header: ({ navigation }) => <Header navigation={navigation} />,
+          // animation: 'none',
+        }}
+      >
+        <Drawer.Screen name="Login" component={Login} />
+        <Drawer.Screen name="Home" component={Home} />
+        <Drawer.Screen name="CalculatorV2" component={CalculatorV2} />
+        <Drawer.Screen name="InvitadoForm" component={InvitadoForm} />
+        {/* <Drawer.Screen name="NuevaCuenta" component={NuevaCuenta} />
+          <Drawer.Screen name="Onboarding" component={Onboarding} />
+          <Drawer.Screen name="PreOptions" component={PreOptions} />
+          <Drawer.Screen name="Calculator" component={Calculator} /> */}
+      </Drawer.Navigator>
+    </NavigationContainer>
+    // </Layout>
+  );
+}
+
+function MainStack() {
   const [user, setUser] = loadHook('useUser');
 
   return (
@@ -71,6 +112,7 @@ function Main() {
           <Stack.Screen name="Login" component={Login} />
           <Stack.Screen name="Home" component={Home} />
           <Stack.Screen name="CalculatorV2" component={CalculatorV2} />
+          <Stack.Screen name="InvitadoForm" component={InvitadoForm} />
           {/* <Stack.Screen name="NuevaCuenta" component={NuevaCuenta} />
           <Stack.Screen name="Onboarding" component={Onboarding} />
           <Stack.Screen name="PreOptions" component={PreOptions} />

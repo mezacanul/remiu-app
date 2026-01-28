@@ -20,6 +20,7 @@ function TituloInput() {
         <TextInput
           style={styles.tituloInput}
           placeholder="(sin título)"
+          placeholderTextColor="gray"
           value={titulo}
           onChangeText={setTitulo}
         />
@@ -29,7 +30,7 @@ function TituloInput() {
           {/* <Button icon={<Save size={18} color="white" />} /> */}
         </View>
       </View>
-      <Text style={styles.guardadoText}>{'Guardado el -- / -- / ----'}</Text>
+      <Text style={styles.guardadoText}>{'Creado el 10/01/2026'}</Text>
     </View>
   );
 }
