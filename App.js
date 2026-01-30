@@ -21,6 +21,8 @@ import InvitadoForm from './screens/InvitadoForm';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import Header from './components/common/Header';
 import DrawerMenu from './components/common/DrawerMenu';
+import { Provider } from 'react-redux';
+import store from './app/store';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -54,8 +56,10 @@ export default function App() {
           setDbReady(true);
         }}
       >
-        {/* {dbReady ? <MainStack /> : <ActivityIndicator />} */}
-        {dbReady ? <MainDrawer /> : <ActivityIndicator />}
+        <Provider store={store}>
+          {/* {dbReady ? <MainStack /> : <ActivityIndicator />} */}
+          {dbReady ? <MainDrawer /> : <ActivityIndicator />}
+        </Provider>
       </SQLiteProvider>
     </SafeAreaProvider>
   );
