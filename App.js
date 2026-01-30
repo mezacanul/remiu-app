@@ -85,10 +85,6 @@ function MainDrawer() {
         <Drawer.Screen name="Home" component={Home} />
         <Drawer.Screen name="CalculatorV2" component={CalculatorV2} />
         <Drawer.Screen name="InvitadoForm" component={InvitadoForm} />
-        {/* <Drawer.Screen name="NuevaCuenta" component={NuevaCuenta} />
-          <Drawer.Screen name="Onboarding" component={Onboarding} />
-          <Drawer.Screen name="PreOptions" component={PreOptions} />
-          <Drawer.Screen name="Calculator" component={Calculator} /> */}
       </Drawer.Navigator>
     </NavigationContainer>
     // </Layout>

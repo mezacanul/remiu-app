@@ -1,18 +1,22 @@
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { useState } from 'react';
 import Button from '../common/Button';
-import { CircleEllipsis, Ellipsis, RefreshCw, Save } from 'lucide-react-native';
+import {
+  ArrowLeft,
+  CircleEllipsis,
+  Ellipsis,
+  Home,
+  Pencil,
+  RefreshCw,
+  Save,
+  SaveIcon,
+  Trash2,
+  X,
+} from 'lucide-react-native';
+import MenuButton from '../common/MenuButton';
+import MenuItem from '../common/MenuItem';
 
 export default function TituloHeader() {
-  return (
-    <View>
-      {/* <Text>TituloHeader</Text> */}
-      <TituloInput />
-    </View>
-  );
-}
-
-function TituloInput() {
   const [titulo, setTitulo] = useState('');
   return (
     <View style={styles.container}>
@@ -24,11 +28,23 @@ function TituloInput() {
           value={titulo}
           onChangeText={setTitulo}
         />
-        <View style={styles.buttonsContainer}>
-          <Button icon={<Ellipsis size={20} color="white" />} />
-          {/* <Button icon={<RefreshCw size={18} color="white" />} /> */}
-          {/* <Button icon={<Save size={18} color="white" />} /> */}
-        </View>
+        <MenuButton>
+          <MenuItem
+            title="Guardar"
+            icon={<SaveIcon size={20} color="blue" />}
+            onPress={() => {}}
+          />
+          <MenuItem
+            title="Eliminar"
+            icon={<Trash2 size={20} color="red" />}
+            onPress={() => {}}
+          />
+          <MenuItem
+            title="Cancelar"
+            icon={<X size={20} color="black" />}
+            onPress={() => {}}
+          />
+        </MenuButton>
       </View>
       <Text style={styles.guardadoText}>{'Creado el 10/01/2026'}</Text>
     </View>
@@ -58,9 +74,5 @@ const styles = StyleSheet.create({
   guardadoText: {
     fontSize: 12,
     color: 'gray',
-  },
-  buttonsContainer: {
-    flexDirection: 'row',
-    gap: 5,
   },
 });
